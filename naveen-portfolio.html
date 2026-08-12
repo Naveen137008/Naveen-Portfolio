@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen R — Freelance Content & Technical Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a1310;
+    --bg-panel: #0f1c17;
+    --bg-panel-2: #122019;
+    --line: #223129;
+    --copper: #c9884f;
+    --copper-bright: #e3a868;
+    --signal: #52d6c8;
+    --phosphor: #8fe38a;
+    --text: #ece7da;
+    --text-muted: #8fa199;
+    --text-dim: #5c6f66;
+
+    --font-display: 'Fraunces', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'IBM Plex Sans', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    background-position: -1px -1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; }
+
+  ::selection{ background: var(--copper); color:#0a1310; }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(10,19,16,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  .nav-mark{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--copper-bright);
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-mark .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--phosphor);
+    box-shadow: 0 0 8px var(--phosphor);
+    animation: blink 2.4s infinite ease-in-out;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .nav-links{
+    display:flex; gap:28px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .nav-links a{
+    text-decoration:none; color: var(--text-muted);
+    position:relative; padding-bottom:4px;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--signal); }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background: var(--signal);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  @media (max-width: 720px){ .nav-links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 80px;
+    perspective: 1400px;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items:center;
+  }
+  @media (max-width: 880px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:''; width: 22px; height:1px; background: var(--signal);
+  }
+
+  h1.name{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+  h1.name em{
+    font-style: italic;
+    font-weight: 500;
+    color: var(--copper-bright);
+  }
+
+  .role-line{
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    line-height:1.6;
+  }
+  .role-line .sep{ color: var(--copper); margin: 0 8px; }
+
+  .hero-copy{
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 52ch;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 13px 22px;
+    border-radius: 3px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{
+    background: var(--copper);
+    color: #0a1310;
+    font-weight: 600;
+  }
+  .btn-primary:hover{ background: var(--copper-bright); transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(201,136,79,0.5); }
+  .btn-ghost{
+    border: 1px solid var(--line);
+    color: var(--text-muted);
+  }
+  .btn-ghost:hover{ border-color: var(--signal); color: var(--signal); transform: translateY(-2px); }
+
+  /* ---------- 3D SIGNAL CARD (signature element) ---------- */
+  .card-stage{
+    perspective: 1200px;
+    display:flex; justify-content:center;
+  }
+  .signal-card{
+    width: 320px;
+    height: 400px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(8deg) rotateY(-14deg);
+    transition: transform 0.15s ease-out;
+  }
+  .card-face{
+    position:absolute; inset:0;
+    border-radius: 10px;
+    background: linear-gradient(155deg, var(--bg-panel-2), var(--bg-panel) 60%);
+    border: 1px solid var(--line);
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.03);
+    padding: 28px;
+    display:flex; flex-direction:column;
+    transform: translateZ(18px);
+  }
+  .card-face .chip{
+    width: 42px; height: 32px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--copper), #8a5a2c);
+    margin-bottom: 22px;
+    position:relative;
+  }
+  .card-face .chip::before, .card-face .chip::after{
+    content:''; position:absolute; top:8px; bottom:8px; width:5px;
+    background: repeating-linear-gradient(180deg, var(--copper) 0 3px, transparent 3px 7px);
+  }
+  .card-face .chip::before{ left:-6px; }
+  .card-face .chip::after{ right:-6px; }
+
+  .card-id{
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-face h3{
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .card-face .card-role{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--signal);
+    margin-bottom: 20px;
+  }
+  .card-spec{
+    margin-top:auto;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .card-spec span{ color: var(--text-dim); }
+  .card-trace{
+    position:absolute; inset:0; pointer-events:none;
+    opacity:0.5;
+  }
+
+  .card-shadow{
+    position:absolute; inset: 0;
+    border-radius: 10px;
+    background: var(--signal);
+    opacity: 0.08;
+    transform: translateZ(-30px) scale(0.92);
+    filter: blur(20px);
+  }
+
+  /* ---------- SIGNAL WAVE DIVIDER ---------- */
+  .wave-divider{
+    height: 64px;
+    overflow: hidden;
+    position:relative;
+  }
+  .wave-divider svg{
+    width: 200%; height:100%;
+    animation: scroll-wave 14s linear infinite;
+  }
+  @keyframes scroll-wave{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{ padding: 88px 0; position:relative; }
+  .section-head{ margin-bottom: 48px; }
+  .section-tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-tag::before{ content: '§'; color: var(--text-dim); }
+  h2{
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- ABOUT (datasheet) ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 880px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-copy p{
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .about-copy p:last-child{ margin-bottom:0; }
+
+  .datasheet{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .datasheet-head{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--copper);
+    padding: 10px 18px;
+  }
+  .datasheet-row{
+    display:flex; justify-content:space-between; gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .datasheet-row:last-child{ border-bottom:none; }
+  .datasheet-row .k{
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .datasheet-row .v{
+    text-align:right; color: var(--text);
+  }
+
+  /* ---------- SERVICES: 3D tilt chips ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    perspective: 1000px;
+  }
+  @media (max-width: 880px){ .services-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px){ .services-grid{ grid-template-columns: 1fr; } }
+
+  .chip-card{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 20px;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(.2,.9,.3,1), border-color 0.3s ease, background 0.3s ease;
+    cursor: default;
+  }
+  .chip-card:hover{
+    transform: translateY(-6px) rotateX(6deg) rotateY(-6deg) translateZ(4px);
+    border-color: var(--signal);
+    background: var(--bg-panel-2);
+  }
+  .chip-card .num{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .chip-card h4{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .chip-card p{
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom: 40px;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:'';
+    position:absolute; left:-33px; top:4px;
+    width:9px; height:9px; border-radius:50%;
+    background: var(--bg);
+    border: 2px solid var(--phosphor);
+  }
+  .tl-date{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--signal);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .tl-item h4{
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .tl-item p{
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 56ch;
+  }
+
+  /* ---------- PROJECT / ACHIEVEMENT ---------- */
+  .split-cards{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px){ .split-cards{ grid-template-columns: 1fr; } }
+
+  .feature-card{
+    background: linear-gradient(160deg, var(--bg-panel-2), var(--bg-panel));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 30px;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+  }
+  .feature-card:hover{ transform: translateY(-4px); border-color: var(--copper); }
+  .feature-tag{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--copper-bright);
+    margin-bottom: 14px;
+  }
+  .feature-card h4{
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .feature-card p{
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .lang-pill{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text-muted);
+    display:flex; align-items:center; gap:8px;
+  }
+  .lang-pill .bar{
+    width: 40px; height:3px; background: var(--line); border-radius:2px; overflow:hidden;
+    position:relative;
+  }
+  .lang-pill .bar::after{
+    content:''; position:absolute; left:0; top:0; bottom:0;
+    background: var(--phosphor);
+  }
+  .lang-pill.en .bar::after{ width: 95%; }
+  .lang-pill.ta .bar::after{ width: 100%; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 72px 0 40px;
+  }
+  .contact-head{
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 600;
+    max-width: 14ch;
+    margin-bottom: 24px;
+    line-height:1.1;
+  }
+  .contact-row{
+    display:flex; gap:16px; flex-wrap:wrap; margin-bottom: 56px;
+  }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark"><span class="dot"></span> NAVEEN.R // WRITER-ENGINEER</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#path">Path</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Available for freelance work</div>
+      <h1 class="name">Naveen R<br><em>writes signal<br>out of noise.</em></h1>
+      <div class="role-line">ECE Student <span class="sep">/</span> Content & Technical Writer <span class="sep">/</span> Research &amp; Documentation</div>
+      <p class="hero-copy">Second-year Electronics &amp; Communication Engineering student who freelances as a writer. I turn dense, technical, or unfamiliar subjects into content that's accurate, well-researched, and easy to actually read — reports, articles, product copy, and documentation, delivered on deadline.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project →</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
+      </div>
+    </div>
+
+    <div class="card-stage">
+      <div class="signal-card" id="signalCard">
+        <div class="card-shadow"></div>
+        <div class="card-face">
+          <div class="chip"></div>
+          <div class="card-id">Contributor ID · 002</div>
+          <h3>Naveen R</h3>
+          <div class="card-role">Content &amp; Technical Writer</div>
+          <svg class="card-trace" viewBox="0 0 260 160" fill="none">
+            <path d="M0 120 H60 L80 100 H140 L160 120 H260" stroke="#c9884f" stroke-width="1" opacity="0.35"/>
+            <circle cx="80" cy="100" r="2.5" fill="#52d6c8" opacity="0.6"/>
+            <circle cx="160" cy="120" r="2.5" fill="#52d6c8" opacity="0.6"/>
+          </svg>
+          <div class="card-spec">
+            <div><span>Field</span> — Electronics &amp; Telecommunication</div>
+            <div><span>Institution</span> — RMK College of Engg. &amp; Tech.</div>
+            <div><span>Status</span> — B.E. ECE, Year 2</div>
+            <div><span>Languages</span> — English, Tamil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1000 64" preserveAspectRatio="none">
+    <path d="M0 32 L60 32 L80 8 L100 56 L120 32 L180 32 L200 16 L220 48 L240 32 L500 32 L520 8 L540 56 L560 32 L620 32 L640 16 L660 48 L680 32 L1000 32
+             L1060 32 L1080 8 L1100 56 L1120 32 L1180 32 L1200 16 L1220 48 L1240 32 L1500 32 L1520 8 L1540 56 L1560 32 L1620 32 L1640 16 L1660 48 L1680 32 L2000 32"
+          stroke="#c9884f" stroke-width="1.4" fill="none" opacity="0.55"/>
+  </svg>
+</div>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">About</div>
+        <h2>An engineer's precision, a writer's patience</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm Naveen R — a second-year Electronics and Communication Engineering student who freelances as a writer. Studying ECE has given me a working understanding of electronics, telecommunications, and engineering concepts, which carries directly into the technical content I write: I know how to read a datasheet, follow a spec, and explain a system without flattening it.</p>
+          <p>The rest of the work is research. I like taking an unfamiliar topic apart, checking the sources, and rebuilding it as something clear and easy to follow — whether that's a blog post, a formal report, or documentation meant for someone technical.</p>
+          <p>Every project gets the same standard: original, well-researched, and delivered on the timeline I agreed to. I'd rather build a small number of long-term clients than take on work I can't do properly.</p>
+        </div>
+        <div class="datasheet reveal">
+          <div class="datasheet-head">Profile — Spec Sheet</div>
+          <div class="datasheet-row"><div class="k">Name</div><div class="v">Naveen R</div></div>
+          <div class="datasheet-row"><div class="k">Role</div><div class="v">Freelance Content &amp; Technical Writer</div></div>
+          <div class="datasheet-row"><div class="k">Education</div><div class="v">B.E. ECE, 2nd Year</div></div>
+          <div class="datasheet-row"><div class="k">College</div><div class="v">RMK College of Engineering &amp; Technology</div></div>
+          <div class="datasheet-row"><div class="k">Focus</div><div class="v">Electronics &amp; Telecommunication</div></div>
+          <div class="datasheet-row"><div class="k">Experience</div><div class="v">BSNL Internship</div></div>
+          <div class="datasheet-row"><div class="k">Languages</div><div class="v">English, Tamil</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Services</div>
+        <h2>What I take on</h2>
+      </div>
+      <div class="services-grid" id="servicesGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Path</div>
+        <h2>Education &amp; experience</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-date">Ongoing</div>
+          <h4>B.E. Electronics &amp; Communication Engineering</h4>
+          <p>Second year at RMK College of Engineering and Technology, specializing toward electronics and telecommunication — the technical grounding behind the documentation and technical writing I do.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Internship</div>
+          <h4>BSNL</h4>
+          <p>Hands-on exposure to telecommunications infrastructure and operations, adding practical context to the technical subjects I write about.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Freelance</div>
+          <h4>Content &amp; Technical Writing</h4>
+          <p>Ongoing freelance work across copywriting, research, reports, articles, and documentation for clients across different industries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Work</div>
+        <h2>Project &amp; recognition</h2>
+      </div>
+      <div class="split-cards reveal">
+        <div class="feature-card">
+          <div class="feature-tag">Project</div>
+          <h4>NEXUS AI</h4>
+          <p>An independent project combining my interest in engineering and emerging technology. Details and write-up available on request — happy to walk through the build and the thinking behind it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-tag">Achievement</div>
+          <h4>District Silver Medalist — Judo</h4>
+          <p>Competed and placed second at the district level in Judo — the same discipline and preparation that carries over into how I approach deadlines and detail in my writing work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Languages</div>
+        <h2>Write &amp; communicate in</h2>
+      </div>
+      <div class="lang-row reveal">
+        <div class="lang-pill en">English <div class="bar"></div></div>
+        <div class="lang-pill ta">Tamil <div class="bar"></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-head reveal">Have something that needs writing?</div>
+    <div class="contact-row reveal">
+      <a class="btn btn-primary" href="mailto:youremail@example.com">Email me →</a>
+      <a class="btn btn-ghost" href="#">LinkedIn</a>
+      <a class="btn btn-ghost" href="#">Fiverr / Upwork</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Naveen R — Content &amp; Technical Writer</span>
+      <span>Built with care, one signal at a time.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Services data ----
+  const services = [
+    ["01","Copywriting","Persuasive, purposeful copy written to a clear goal."],
+    ["02","Blog Writing","Readable, well-structured posts on topics researched from the ground up."],
+    ["03","Article Writing","Clear, publication-ready articles across subjects."],
+    ["04","Report Writing","Structured, accurate reports for technical and non-technical audiences."],
+    ["05","Research Writing","Research pulled apart, verified, and rebuilt into something clear."],
+    ["06","Product Descriptions","Concise copy that explains what a product does and why it matters."],
+    ["07","Newsletter Writing","Regular, consistent content that keeps an audience engaged."],
+    ["08","Academic Writing","Well-cited, properly structured academic content."],
+    ["09","Content Creation","End-to-end content for blogs, sites, and campaigns."],
+    ["10","Wikipedia Writing","Neutral, sourced, guideline-compliant Wikipedia content."],
+    ["11","Creative Writing","Original narrative and creative work, tuned to voice and audience."],
+    ["12","English Translation","Accurate translation that preserves meaning and tone."],
+    ["13","Test Plan Writing","Clear, structured test plans for technical projects."],
+    ["14","PDF Creation / Formatting","Clean, professional PDF documents, formatted and ready to share."],
+  ];
+
+  const grid = document.getElementById('servicesGrid');
+  services.forEach(([num, title, desc]) => {
+    const el = document.createElement('div');
+    el.className = 'chip-card';
+    el.innerHTML = `<div class="num">${num}</div><h4>${title}</h4><p>${desc}</p>`;
+    grid.appendChild(el);
+  });
+
+  // ---- 3D signal card follows cursor ----
+  const card = document.getElementById('signalCard');
+  const stage = document.querySelector('.card-stage');
+  let targetX = 8, targetY = -14, curX = 8, curY = -14;
+
+  function pointerMove(e){
+    const r = stage.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;   // 0..1
+    const py = (e.clientY - r.top) / r.height;
+    targetX = 8 - (py - 0.5) * 24;
+    targetY = -14 + (px - 0.5) * 34;
+  }
+  window.addEventListener('pointermove', pointerMove);
+
+  function animateCard(){
+    curX += (targetX - curX) * 0.08;
+    curY += (targetY - curY) * 0.08;
+    if(card) card.style.transform = `rotateX(${curX}deg) rotateY(${curY}deg)`;
+    requestAnimationFrame(animateCard);
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches === false){
+    animateCard();
+  }
+
+  // ---- Reveal on scroll ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
