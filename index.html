@@ -59,6 +59,7 @@
   nav{
     position: sticky; top:0; z-index: 50;
     background: rgba(10,19,16,0.86);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -309,6 +310,45 @@
     gap: 48px;
   }
   @media (max-width: 880px){ .about-grid{ grid-template-columns: 1fr; } }
+
+  .about-side{
+    display:flex; flex-direction:column; gap:20px;
+  }
+
+  .photo-frame{
+    position:relative;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--bg-panel);
+    perspective: 900px;
+  }
+  .photo-frame img{
+    display:block;
+    width: 100%;
+    border-radius: 4px;
+    filter: grayscale(1) contrast(1.05);
+    transition: transform 0.4s ease, filter 0.4s ease;
+    transform: rotateX(0deg);
+  }
+  .photo-frame:hover img{
+    filter: grayscale(0.15) contrast(1.05);
+    transform: rotateX(2deg) scale(1.01);
+  }
+  .photo-caption{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 10px 4px 2px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .photo-caption .id-dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--phosphor);
+    box-shadow: 0 0 6px var(--phosphor);
+  }
   .about-copy p{
     font-size: 16.5px;
     line-height: 1.85;
@@ -594,7 +634,12 @@
           <p>The rest of the work is research. I like taking an unfamiliar topic apart, checking the sources, and rebuilding it as something clear and easy to follow — whether that's a blog post, a formal report, or documentation meant for someone technical.</p>
           <p>Every project gets the same standard: original, well-researched, and delivered on the timeline I agreed to. I'd rather build a small number of long-term clients than take on work I can't do properly.</p>
         </div>
-        <div class="datasheet reveal">
+        <div class="about-side reveal">
+        <div class="photo-frame">
+          <img src="naveen-photo.jpg" alt="Naveen R">
+          <div class="photo-caption"><span>Naveen R</span><span class="id-dot"></span></div>
+        </div>
+        <div class="datasheet">
           <div class="datasheet-head">Profile — Spec Sheet</div>
           <div class="datasheet-row"><div class="k">Name</div><div class="v">Naveen R</div></div>
           <div class="datasheet-row"><div class="k">Role</div><div class="v">Freelance Content &amp; Technical Writer</div></div>
@@ -603,6 +648,7 @@
           <div class="datasheet-row"><div class="k">Focus</div><div class="v">Electronics &amp; Telecommunication</div></div>
           <div class="datasheet-row"><div class="k">Experience</div><div class="v">BSNL Internship</div></div>
           <div class="datasheet-row"><div class="k">Languages</div><div class="v">English, Tamil</div></div>
+        </div>
         </div>
       </div>
     </div>
@@ -686,9 +732,11 @@
   <div class="wrap">
     <div class="contact-head reveal">Have something that needs writing?</div>
     <div class="contact-row reveal">
-      <a class="btn btn-primary" href="mailto:youremail@example.com">Email me →</a>
-      <a class="btn btn-ghost" href="#">LinkedIn</a>
-      <a class="btn btn-ghost" href="#">Fiverr / Upwork</a>
+      <a class="btn btn-primary" href="mailto:naveen.r1372008@gmail.com">Email me →</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/naveen-r-7b4445378" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://www.fiverr.com/naveenr137" target="_blank" rel="noopener">Fiverr</a>
+      <a class="btn btn-ghost" href="https://www.freelancer.com/u/naveen1378" target="_blank" rel="noopener">Freelancer</a>
+      <a class="btn btn-ghost" href="https://golance.com/freelancer/naveen_r2" target="_blank" rel="noopener">GoLance</a>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Naveen R — Content &amp; Technical Writer</span>
